@@ -1,0 +1,696 @@
+{
+  "generated_at_utc": "2026-12-03T16:00:04Z",
+  "split_manifest": {
+    "dataset_name": "CADECv2",
+    "split_provenance": "Supplied in data/data/data/split/{train,dev,test}.id inside the downloaded CADECv2 CSIRO DAP archive (DOI 10.25919/3v5b-k950); verified zero document-ID overlap across splits and reconciled against 18 orphan .ann files missing .txt.",
+    "counts": {
+      "train": 2472,
+      "dev": 350,
+      "test": 708
+    },
+    "quarantined_counts": {
+      "train": 13,
+      "dev": 4,
+      "test": 1
+    },
+    "overlap_checks": {
+      "train_dev": 0,
+      "train_test": 0,
+      "dev_test": 0
+    },
+    "file_checksums": {
+      "train.jsonl": "3e0051495abfdda6c07629be0d5b41f6b0219a8f27991716c3f247d57dc35307",
+      "dev.jsonl": "acd658393e2f955a3482ab282286cf17f48de612a5419ca6b29dbbfc27fad5ed",
+      "test.jsonl": "10d8a49aaf6a74f483fe9c03b1bf28e4f0ab9cd9bd48062e1aa9bcf363a8d6f8"
+    }
+  },
+  "reporting_policy": "NER, multi-label document classification, CADECv2_EntityRole_Proxy, synthetic_eval_v1, and medisense_reviewed_v1 are strictly separated and never merged into a single score.",
+  "supervised_ner": {
+    "baseline": {
+      "model_version": "ner-lexicon-bio-v1",
+      "origin": "supervised_prediction",
+      "train_docs": 2472,
+      "test_docs": 708,
+      "native_5class_all": {
+        "criterion": "strict_exact_span_and_label",
+        "schema": "native_cadecv2_5class",
+        "contiguous_only": false,
+        "discontinuous_gold_count": 519,
+        "doc_count": 708,
+        "micro_precision": 0.5866,
+        "micro_recall": 0.6337,
+        "micro_f1": 0.6093,
+        "macro_f1": 0.4687,
+        "per_class": {
+          "ADR": {
+            "support": 4723,
+            "tp": 2977,
+            "fp": 2447,
+            "fn": 1746,
+            "precision": 0.5489,
+            "recall": 0.6303,
+            "f1": 0.5868
+          },
+          "Disease": {
+            "support": 288,
+            "tp": 155,
+            "fp": 156,
+            "fn": 133,
+            "precision": 0.4984,
+            "recall": 0.5382,
+            "f1": 0.5175
+          },
+          "Drug": {
+            "support": 1048,
+            "tp": 897,
+            "fp": 67,
+            "fn": 151,
+            "precision": 0.9305,
+            "recall": 0.8559,
+            "f1": 0.8917
+          },
+          "Finding": {
+            "support": 78,
+            "tp": 1,
+            "fp": 24,
+            "fn": 77,
+            "precision": 0.04,
+            "recall": 0.0128,
+            "f1": 0.0194
+          },
+          "Symptom": {
+            "support": 429,
+            "tp": 131,
+            "fp": 238,
+            "fn": 298,
+            "precision": 0.355,
+            "recall": 0.3054,
+            "f1": 0.3283
+          }
+        }
+      },
+      "native_5class_contiguous_only": {
+        "criterion": "strict_exact_span_and_label",
+        "schema": "native_cadecv2_5class",
+        "contiguous_only": true,
+        "discontinuous_gold_count": 519,
+        "doc_count": 708,
+        "micro_precision": 0.5841,
+        "micro_recall": 0.6845,
+        "micro_f1": 0.6303,
+        "macro_f1": 0.4756,
+        "per_class": {
+          "ADR": {
+            "support": 4228,
+            "tp": 2959,
+            "fp": 2465,
+            "fn": 1269,
+            "precision": 0.5455,
+            "recall": 0.6999,
+            "f1": 0.6131
+          },
+          "Disease": {
+            "support": 287,
+            "tp": 155,
+            "fp": 156,
+            "fn": 132,
+            "precision": 0.4984,
+            "recall": 0.5401,
+            "f1": 0.5184
+          },
+          "Drug": {
+            "support": 1048,
+            "tp": 897,
+            "fp": 67,
+            "fn": 151,
+            "precision": 0.9305,
+            "recall": 0.8559,
+            "f1": 0.8917
+          },
+          "Finding": {
+            "support": 77,
+            "tp": 1,
+            "fp": 24,
+            "fn": 76,
+            "precision": 0.04,
+            "recall": 0.013,
+            "f1": 0.0196
+          },
+          "Symptom": {
+            "support": 413,
+            "tp": 131,
+            "fp": 238,
+            "fn": 282,
+            "precision": 0.355,
+            "recall": 0.3172,
+            "f1": 0.335
+          }
+        }
+      },
+      "downstream_4class_all": {
+        "criterion": "strict_exact_span_and_label",
+        "schema": "downstream_4class",
+        "contiguous_only": false,
+        "discontinuous_gold_count": 519,
+        "doc_count": 708,
+        "micro_precision": 0.5914,
+        "micro_recall": 0.641,
+        "micro_f1": 0.6152,
+        "macro_f1": 0.4908,
+        "per_class": {
+          "ADE": {
+            "support": 4723,
+            "tp": 2977,
+            "fp": 2447,
+            "fn": 1746,
+            "precision": 0.5489,
+            "recall": 0.6303,
+            "f1": 0.5868
+          },
+          "DISORDER_SYMPTOM": {
+            "support": 695,
+            "tp": 320,
+            "fp": 360,
+            "fn": 375,
+            "precision": 0.4706,
+            "recall": 0.4604,
+            "f1": 0.4655
+          },
+          "DRUG": {
+            "support": 1048,
+            "tp": 897,
+            "fp": 67,
+            "fn": 151,
+            "precision": 0.9305,
+            "recall": 0.8559,
+            "f1": 0.8917
+          },
+          "FINDING_UNRESOLVED": {
+            "support": 78,
+            "tp": 1,
+            "fp": 24,
+            "fn": 77,
+            "precision": 0.04,
+            "recall": 0.0128,
+            "f1": 0.0194
+          }
+        }
+      }
+    },
+    "transformer": {
+      "model_version": "ner-electra-small-v1",
+      "base_model": "google/electra-small-discriminator",
+      "origin": "supervised_prediction",
+      "epochs": 3,
+      "train_docs": 2472,
+      "dev_docs": 350,
+      "test_docs": 708,
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.3698,
+          "dev_micro_f1": 0.6458
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2076,
+          "dev_micro_f1": 0.6626
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.1766,
+          "dev_micro_f1": 0.6606
+        }
+      ],
+      "native_5class_all": {
+        "criterion": "strict_exact_span_and_label",
+        "schema": "native_cadecv2_5class",
+        "contiguous_only": false,
+        "discontinuous_gold_count": 519,
+        "doc_count": 708,
+        "micro_precision": 0.6188,
+        "micro_recall": 0.6951,
+        "micro_f1": 0.6548,
+        "macro_f1": 0.4911,
+        "per_class": {
+          "ADR": {
+            "support": 4723,
+            "tp": 3304,
+            "fp": 2343,
+            "fn": 1419,
+            "precision": 0.5851,
+            "recall": 0.6996,
+            "f1": 0.6372
+          },
+          "Disease": {
+            "support": 288,
+            "tp": 170,
+            "fp": 149,
+            "fn": 118,
+            "precision": 0.5329,
+            "recall": 0.5903,
+            "f1": 0.5601
+          },
+          "Drug": {
+            "support": 1048,
+            "tp": 952,
+            "fp": 114,
+            "fn": 96,
+            "precision": 0.8931,
+            "recall": 0.9084,
+            "f1": 0.9007
+          },
+          "Finding": {
+            "support": 78,
+            "tp": 0,
+            "fp": 0,
+            "fn": 78,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Symptom": {
+            "support": 429,
+            "tp": 138,
+            "fp": 205,
+            "fn": 291,
+            "precision": 0.4023,
+            "recall": 0.3217,
+            "f1": 0.3575
+          }
+        }
+      },
+      "native_5class_contiguous_only": {
+        "criterion": "strict_exact_span_and_label",
+        "schema": "native_cadecv2_5class",
+        "contiguous_only": true,
+        "discontinuous_gold_count": 519,
+        "doc_count": 708,
+        "micro_precision": 0.613,
+        "micro_recall": 0.7469,
+        "micro_f1": 0.6734,
+        "macro_f1": 0.4975,
+        "per_class": {
+          "ADR": {
+            "support": 4228,
+            "tp": 3261,
+            "fp": 2386,
+            "fn": 967,
+            "precision": 0.5775,
+            "recall": 0.7713,
+            "f1": 0.6605
+          },
+          "Disease": {
+            "support": 287,
+            "tp": 170,
+            "fp": 149,
+            "fn": 117,
+            "precision": 0.5329,
+            "recall": 0.5923,
+            "f1": 0.5611
+          },
+          "Drug": {
+            "support": 1048,
+            "tp": 952,
+            "fp": 114,
+            "fn": 96,
+            "precision": 0.8931,
+            "recall": 0.9084,
+            "f1": 0.9007
+          },
+          "Finding": {
+            "support": 77,
+            "tp": 0,
+            "fp": 0,
+            "fn": 77,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Symptom": {
+            "support": 413,
+            "tp": 138,
+            "fp": 205,
+            "fn": 275,
+            "precision": 0.4023,
+            "recall": 0.3341,
+            "f1": 0.3651
+          }
+        }
+      },
+      "downstream_4class_all": {
+        "criterion": "strict_exact_span_and_label",
+        "schema": "downstream_4class",
+        "contiguous_only": false,
+        "discontinuous_gold_count": 519,
+        "doc_count": 708,
+        "micro_precision": 0.6263,
+        "micro_recall": 0.7058,
+        "micro_f1": 0.6637,
+        "macro_f1": 0.5182,
+        "per_class": {
+          "ADE": {
+            "support": 4723,
+            "tp": 3304,
+            "fp": 2343,
+            "fn": 1419,
+            "precision": 0.5851,
+            "recall": 0.6996,
+            "f1": 0.6372
+          },
+          "DISORDER_SYMPTOM": {
+            "support": 695,
+            "tp": 363,
+            "fp": 299,
+            "fn": 332,
+            "precision": 0.5483,
+            "recall": 0.5223,
+            "f1": 0.535
+          },
+          "DRUG": {
+            "support": 1048,
+            "tp": 952,
+            "fp": 114,
+            "fn": 96,
+            "precision": 0.8931,
+            "recall": 0.9084,
+            "f1": 0.9007
+          },
+          "FINDING_UNRESOLVED": {
+            "support": 78,
+            "tp": 0,
+            "fp": 0,
+            "fn": 78,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    }
+  },
+  "supervised_classification": {
+    "origin": "supervised_prediction",
+    "dataset_split": "CADECv2_test_708",
+    "doc_count_train": 2472,
+    "doc_count_dev": 350,
+    "doc_count_test": 708,
+    "note": "Independent binary labels (ade_present from ADR; indication_present from Disease/Symptom; Finding excluded). Both labels may be positive.",
+    "models": {
+      "doc-multilabel-tfidf-logreg-v1": {
+        "ade_present": {
+          "support_positive": 669,
+          "support_negative": 39,
+          "threshold": 0.425,
+          "precision": 0.9719,
+          "recall": 0.9836,
+          "f1": 0.9777,
+          "pr_auc": 0.9873,
+          "roc_auc": 0.8954,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                20,
+                19
+              ],
+              [
+                11,
+                658
+              ]
+            ]
+          }
+        },
+        "indication_present": {
+          "support_positive": 300,
+          "support_negative": 408,
+          "threshold": 0.5,
+          "precision": 0.6977,
+          "recall": 0.8233,
+          "f1": 0.7554,
+          "pr_auc": 0.7939,
+          "roc_auc": 0.8473,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                301,
+                107
+              ],
+              [
+                53,
+                247
+              ]
+            ]
+          }
+        }
+      },
+      "doc-multilabel-tfidf-svc-v1": {
+        "ade_present": {
+          "support_positive": 669,
+          "support_negative": 39,
+          "threshold": 0.675,
+          "precision": 0.9761,
+          "recall": 0.9761,
+          "f1": 0.9761,
+          "pr_auc": 0.9871,
+          "roc_auc": 0.8925,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                23,
+                16
+              ],
+              [
+                16,
+                653
+              ]
+            ]
+          }
+        },
+        "indication_present": {
+          "support_positive": 300,
+          "support_negative": 408,
+          "threshold": 0.375,
+          "precision": 0.6114,
+          "recall": 0.8967,
+          "f1": 0.727,
+          "pr_auc": 0.7956,
+          "roc_auc": 0.8452,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                237,
+                171
+              ],
+              [
+                31,
+                269
+              ]
+            ]
+          }
+        }
+      },
+      "span-role-logreg-v1": {
+        "task": "ADR (1) vs Disease/Symptom (0) context classification (Finding excluded)",
+        "support_positive": 4737,
+        "support_negative": 717,
+        "threshold": 0.275,
+        "precision": 0.9444,
+        "recall": 0.9574,
+        "f1": 0.9508,
+        "pr_auc": 0.9885,
+        "roc_auc": 0.9331,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              450,
+              267
+            ],
+            [
+              202,
+              4535
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "cadecv2_entity_role_proxy": {
+    "resource_name": "CADECv2_EntityRole_Proxy",
+    "origin": "rule_based_inference",
+    "disclaimer": "Evaluates agreement with CADECv2 native entity roles (ADR=1 vs Disease/Symptom=0, Finding excluded). Not pairwise relation gold and must not be reported as true relation-extraction accuracy.",
+    "test_doc_count": 708,
+    "candidate_pair_count": 2368,
+    "experiments": {
+      "E1_cooccurrence_baseline": {
+        "support_positive": 1834,
+        "support_negative": 534,
+        "precision": 0.7745,
+        "recall": 1.0,
+        "f1": 0.8729,
+        "false_positives": 534,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              534
+            ],
+            [
+              0,
+              1834
+            ]
+          ]
+        }
+      },
+      "E2_relation_classifier": {
+        "support_positive": 1834,
+        "support_negative": 534,
+        "precision": 0.9444,
+        "recall": 0.6396,
+        "f1": 0.7627,
+        "false_positives": 69,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              465,
+              69
+            ],
+            [
+              661,
+              1173
+            ]
+          ]
+        }
+      },
+      "E3_relation_plus_assertion": {
+        "support_positive": 1834,
+        "support_negative": 534,
+        "precision": 0.9503,
+        "recall": 0.584,
+        "f1": 0.7234,
+        "false_positives": 56,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              478,
+              56
+            ],
+            [
+              763,
+              1071
+            ]
+          ]
+        }
+      },
+      "E4_temporal_outcome_coverage": {
+        "pairs_with_explicit_temporal_cue": 128,
+        "pairs_with_explicit_outcome_cue": 85,
+        "temporal_coverage_rate": 0.0541,
+        "outcome_coverage_rate": 0.0359
+      }
+    },
+    "false_positive_reduction_e1_to_e3_pct": 89.51,
+    "error_taxonomy": {
+      "ade_with_non_present_assertion": 185,
+      "missed_association_or_uncertain": 578,
+      "indication_misclassified_as_association": 56
+    }
+  },
+  "synthetic_eval_v1": {
+    "resource_name": "synthetic_eval_v1",
+    "origin": "synthetic_test",
+    "disclaimer": "Synthetic demonstration and regression vignettes only. Not real patient records and not CADECv2 ground truth.",
+    "case_count": 6,
+    "checks_total": 14,
+    "checks_passed": 13,
+    "pass_rate": 0.9286,
+    "cases": [
+      {
+        "case_id": "syn_01_prd_acceptance",
+        "passed": true,
+        "failures": [],
+        "predicted_relations_count": 9
+      },
+      {
+        "case_id": "syn_02_negated_adr",
+        "passed": true,
+        "failures": [],
+        "predicted_relations_count": 3
+      },
+      {
+        "case_id": "syn_03_hypothetical_question",
+        "passed": false,
+        "failures": [
+          "Missing pair (Nexium, acid reflux)"
+        ],
+        "predicted_relations_count": 3
+      },
+      {
+        "case_id": "syn_04_temporal_outcome_stopped",
+        "passed": true,
+        "failures": [],
+        "predicted_relations_count": 4
+      },
+      {
+        "case_id": "syn_05_pseudo_negation_and_during",
+        "passed": true,
+        "failures": [],
+        "predicted_relations_count": 2
+      },
+      {
+        "case_id": "syn_06_historical_context",
+        "passed": true,
+        "failures": [],
+        "predicted_relations_count": 2
+      }
+    ]
+  },
+  "medisense_reviewed_v1": {
+    "resource_name": "medisense_reviewed_v1",
+    "origin": "human_reviewed",
+    "status": "awaiting_human_annotations",
+    "record_count": 0,
+    "iaa_cohens_kappa": null,
+    "note": "No adjudicated human relation/assertion records yet. Use Review & Annotation Studio to create blind annotations."
+  },
+  "operational": {
+    "hardware": "CPU (torch 2.9.1+cpu)",
+    "model_loading_strategy": "loaded_once_at_orchestrator_init",
+    "active_ner": "ner-electra-small-v1",
+    "sample_docs": 50,
+    "total_seconds": 2.804,
+    "mean_latency_ms": 56.08,
+    "throughput_docs_per_sec": 17.83
+  }
+}

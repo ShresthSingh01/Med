@@ -1,0 +1,128 @@
+{
+  "suite_name": "synthetic_eval_v1",
+  "origin": "synthetic_test",
+  "disclaimer": "Synthetic demonstration and regression vignettes only. Not real patient records and not CADECv2 ground truth.",
+  "cases": [
+    {
+      "case_id": "syn_01_prd_acceptance",
+      "text": "I take Drug X for migraines, but Drug Y gives me dizziness. I had headaches before starting Drug Y.",
+      "expected_relations": [
+        {
+          "drug": "Drug X",
+          "target": "migraines",
+          "label": "TREATMENT_FOR",
+          "assertion": "PRESENT",
+          "temporal_relation": "UNCLEAR",
+          "reported_outcome": "UNKNOWN"
+        },
+        {
+          "drug": "Drug Y",
+          "target": "dizziness",
+          "label": "PATIENT_REPORTED_ASSOCIATION",
+          "assertion": "PRESENT",
+          "temporal_relation": "UNCLEAR",
+          "reported_outcome": "UNKNOWN"
+        },
+        {
+          "drug": "Drug Y",
+          "target": "headaches",
+          "label": "NO_RELATION",
+          "assertion": "PRE_EXISTING",
+          "temporal_relation": "BEFORE_MEDICATION",
+          "reported_outcome": "UNKNOWN"
+        }
+      ],
+      "forbidden_positive_pairs": [
+        ["Drug X", "dizziness"],
+        ["Drug Y", "migraines"]
+      ]
+    },
+    {
+      "case_id": "syn_02_negated_adr",
+      "text": "I started Cymbalta for fibromyalgia and had no nausea or headaches at all.",
+      "expected_relations": [
+        {
+          "drug": "Cymbalta",
+          "target": "fibromyalgia",
+          "label": "TREATMENT_FOR",
+          "assertion": "PRESENT",
+          "temporal_relation": "UNCLEAR",
+          "reported_outcome": "UNKNOWN"
+        },
+        {
+          "drug": "Cymbalta",
+          "target": "nausea",
+          "assertion": "NEGATED"
+        },
+        {
+          "drug": "Cymbalta",
+          "target": "headaches",
+          "assertion": "NEGATED"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_03_hypothetical_question",
+      "text": "I was prescribed Nexium for acid reflux. Could this cause fatigue?",
+      "expected_relations": [
+        {
+          "drug": "Nexium",
+          "target": "acid reflux",
+          "label": "TREATMENT_FOR",
+          "assertion": "PRESENT"
+        },
+        {
+          "drug": "Nexium",
+          "target": "fatigue",
+          "label": "UNCERTAIN",
+          "assertion": "HYPOTHETICAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_04_temporal_outcome_stopped",
+      "text": "After starting Cozaar I developed severe dizziness, so I stopped taking Cozaar and the dizziness resolved.",
+      "expected_relations": [
+        {
+          "drug": "Cozaar",
+          "target": "dizziness",
+          "label": "PATIENT_REPORTED_ASSOCIATION",
+          "assertion": "PRESENT",
+          "temporal_relation": "AFTER_MEDICATION",
+          "reported_outcome": "MEDICATION_STOPPED"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_05_pseudo_negation_and_during",
+      "text": "While taking Voltaren I had no longer mild knee pain, but severe stomach cramps worsened.",
+      "expected_relations": [
+        {
+          "drug": "Voltaren",
+          "target": "stomach cramps",
+          "label": "PATIENT_REPORTED_ASSOCIATION",
+          "assertion": "PRESENT",
+          "temporal_relation": "DURING_MEDICATION",
+          "reported_outcome": "WORSENED"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_06_historical_context",
+      "text": "I take Norvasc for hypertension. Years ago I used to have insomnia.",
+      "expected_relations": [
+        {
+          "drug": "Norvasc",
+          "target": "hypertension",
+          "label": "TREATMENT_FOR",
+          "assertion": "PRESENT"
+        },
+        {
+          "drug": "Norvasc",
+          "target": "insomnia",
+          "assertion": "HISTORICAL"
+        }
+      ]
+    }
+  ]
+}

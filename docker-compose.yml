@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medisense-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-medisense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medisense_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-medisense}
+    ports:
+      - "5432:5432"
+    volumes:
+      - medisense_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medisense} -d ${POSTGRES_DB:-medisense}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: medisense-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MEDISENSE_ENV: ${MEDISENSE_ENV:-production}
+      MEDISENSE_AUTH_SECRET: ${MEDISENSE_AUTH_SECRET:-dev-only-change-before-deploy-medisense}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-medisense}:${POSTGRES_PASSWORD:-medisense_dev}@db:5432/${POSTGRES_DB:-medisense}
+      RAW_DATA_DIR: /app/data/data/data
+      PROCESSED_DATA_DIR: /app/data/processed
+      ARTIFACTS_DIR: /app/artifacts
+      CURATED_DATA_DIR: /app/data/curated
+      MAX_TEXT_LENGTH: ${MAX_TEXT_LENGTH:-10000}
+      LOG_RAW_TEXT: ${LOG_RAW_TEXT:-false}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./tests/fixtures:/app/tests/fixtures:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: medisense-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:80"
+
+volumes:
+  medisense_pgdata:

@@ -1,0 +1,13 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+frontend/node_modules
+frontend/dist
+.env
+*.log
+# Raw data and model weights are bind-mounted at runtime in docker-compose.yml
+data/data
+data/processed
+artifacts/models

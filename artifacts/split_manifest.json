@@ -1,0 +1,24 @@
+{
+  "dataset_name": "CADECv2",
+  "split_provenance": "Supplied in data/data/data/split/{train,dev,test}.id inside the downloaded CADECv2 CSIRO DAP archive (DOI 10.25919/3v5b-k950); verified zero document-ID overlap across splits and reconciled against 18 orphan .ann files missing .txt.",
+  "counts": {
+    "train": 2472,
+    "dev": 350,
+    "test": 708
+  },
+  "quarantined_counts": {
+    "train": 13,
+    "dev": 4,
+    "test": 1
+  },
+  "overlap_checks": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "file_checksums": {
+    "train.jsonl": "3e0051495abfdda6c07629be0d5b41f6b0219a8f27991716c3f247d57dc35307",
+    "dev.jsonl": "acd658393e2f955a3482ab282286cf17f48de612a5419ca6b29dbbfc27fad5ed",
+    "test.jsonl": "10d8a49aaf6a74f483fe9c03b1bf28e4f0ab9cd9bd48062e1aa9bcf363a8d6f8"
+  }
+}

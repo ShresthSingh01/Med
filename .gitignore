@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Secrets
+.env
+*.local
+
+# Raw & Processed Datasets (keep raw data out of Git per PRD Section 15.1)
+data/data/
+data/processed/
+!data/curated/
+
+# Model weights / large binaries
+artifacts/models/
+*.pt
+*.bin
+*.safetensors
+*.joblib
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
